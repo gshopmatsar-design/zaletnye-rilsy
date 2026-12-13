@@ -133,7 +133,7 @@ function openP(id){cur=id;const c=S.cards[id],d=S.decisions[id]||{};
   ${c.text?`<h4>Текст ролика</h4><p class="txt">${esc(c.text)}</p>`:""}</div></div></div>`;
  $("panel").classList.add("on");$("shade").classList.add("on");$("panel").scrollTop=0;}
 function player(c){
- if(c.id.startsWith("yt:"))return `<div class="fr"><iframe src="https://www.youtube.com/embed/${c.id.slice(3)}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+ if(c.id.startsWith("yt:"))return `<div class="fr" style="background:#000 url('https://i.ytimg.com/vi/${c.id.slice(3)}/hqdefault.jpg') center/cover"><iframe src="https://www.youtube.com/embed/${c.id.slice(3)}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
  return `<div class="fr ig"><iframe src="https://www.instagram.com/p/${c.id.slice(3)}/embed/" allow="autoplay; encrypted-media; fullscreen" scrolling="no"></iframe></div>`;}
 function closeP(){$("panel").innerHTML="";$("panel").classList.remove("on");$("shade").classList.remove("on");cur=null}
 $("shade").onclick=closeP;document.addEventListener("keydown",e=>e.key==="Escape"&&closeP());
