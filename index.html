@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Залетные рилсы · отбор идей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f3f1;--card:#fff;--ink:#111;--muted:#8a8a86;--line:#e6e6e2;--al:#7c4dff;--na:#e84a8a;--ga:#2f6fed;--no:#9a9a96;--hot:#ff4d2e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;background:rgba(243,243,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{max-width:1320px;margin:0 auto;padding:18px 28px 0;display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--hot);display:grid;place-items:center;color:#fff;font-size:22px}
+.top h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.top .sub{color:var(--muted);font-size:14px;margin-left:auto}
+.tabs{max-width:1320px;margin:0 auto;padding:14px 28px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;font:600 15px "Golos Text";padding:10px 14px 14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+.tab .n{display:inline-block;min-width:22px;padding:1px 7px;margin-left:6px;border-radius:20px;background:#e3e3df;color:#555;font-size:12px}
+.tab.on .n{background:var(--ink);color:#fff}
+.bar{max-width:1320px;margin:0 auto;padding:18px 28px 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 14px;font:500 13px "Golos Text";cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar .sp{flex:1}
+main{max-width:1320px;margin:0 auto;padding:16px 28px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04);cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;animation:up .35s ease both}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cover{position:relative;aspect-ratio:4/5;background:#222 center/cover no-repeat}
+.cover .x{position:absolute;left:12px;top:12px;background:var(--hot);color:#fff;font-weight:800;font-size:15px;padding:6px 11px;border-radius:12px}
+.cover .pl{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:10px}
+.cover .st{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;padding:7px 10px;border-radius:10px}
+.body{padding:16px 18px 6px;flex:1}
+.body h3{font-size:18px;line-height:1.28;font-weight:800;letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.body .tp{color:var(--muted);font-size:13px;margin-top:8px}
+.body .warn{color:#c8641a;font-size:12px;margin-top:6px}
+.acts{display:flex;gap:6px;padding:12px 14px 16px}
+.mini{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 0;font:700 12.5px "Golos Text";cursor:pointer;transition:.15s}
+.mini:hover{color:#fff}
+.mini.al:hover{background:var(--al);border-color:var(--al)}.mini.na:hover{background:var(--na);border-color:var(--na)}
+.mini.ga:hover{background:var(--ga);border-color:var(--ga)}.mini.no:hover{background:var(--no);border-color:var(--no)}
+.mini.back{flex:1;color:#555}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:80px 0;font-size:17px}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.shade.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(760px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+aside.on{transform:none}
+.ph{position:sticky;top:0;background:#fff;padding:30px 40px 20px;border-bottom:1px solid var(--line);z-index:2}
+.ph .lbl{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.ph h2{font-size:30px;line-height:1.18;font-weight:800;letter-spacing:-.6px;margin:10px 0 8px}
+.ph .orig{color:var(--muted);font-style:italic;font-size:15px;margin-bottom:8px}
+.ph .meta{color:var(--muted);font-size:14px}
+.close{position:absolute;right:22px;top:22px;width:40px;height:40px;border-radius:50%;border:0;background:#f1f1ee;font-size:20px;cursor:pointer}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.bb{border:0;border-radius:14px;padding:14px 6px;font:700 15px "Golos Text";color:#fff;cursor:pointer;transition:transform .1s}
+.bb:active{transform:scale(.97)}
+.bb.al{background:var(--al)}.bb.na{background:var(--na)}.bb.ga{background:var(--ga)}.bb.no{background:#c9c9c4;color:#222}
+.bb.sel{outline:3px solid var(--ink);outline-offset:2px}
+.why{width:100%;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font:15px "Golos Text"}
+.open{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.pb{padding:26px 40px 60px}
+.pb h4{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:22px 0 8px}
+.pb p{font-size:17px;line-height:1.6}
+.pb .txt{white-space:pre-wrap;color:#333}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.top{padding:14px 16px 0}.top .sub{display:none}.tabs,.bar{padding-left:16px;padding-right:16px}main{padding:12px 16px 60px;grid-template-columns:1fr 1fr;gap:12px}.body h3{font-size:15px}.acts{flex-wrap:wrap}.mini{flex:1 1 45%}.ph,.pb{padding-left:20px;padding-right:20px}.ph h2{font-size:23px}.big{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">🔥</div><h1>Залетные рилсы</h1><div class="sub" id="sub"></div></div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+<div class="bar" id="bar"></div>
+<main id="grid"></main>
+<div class="shade" id="shade"></div>
+<aside id="panel"></aside>
+<div class="toast" id="toast"></div>
+<script>
+const API="https://rilsy-otbor.alina-ageeva.workers.dev";
+const TABS=[["in","Входящие"],["Алине","Идеи Алины"],["Насте","Идеи Насти"],["Галине","Идеи Галины"],["Не подходит","Не подходит"]];
+const BTN=[["Алине","al","Алине"],["Насте","na","Насте"],["Галине","ga","Галине"],["Не подходит","no","Не подходит"]];
+let S={cards:{},decisions:{}},tab="in",src="all",sort="x",cur=null;
+const $=s=>document.getElementById(s);
+const k=n=>n==null?"?":n>=1e6?(n/1e6).toFixed(1).replace(".0","")+" млн":n>=1e3?Math.round(n/1e3)+" тыс":String(n);
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const where=c=>(S.decisions[c.id]||{}).komu||"in";
+async function load(){try{const r=await fetch(API+"/api/state");S=await r.json();}catch(e){toast("Нет связи с сервером, попробуй обновить");}render();}
+function list(){let L=Object.values(S.cards).filter(c=>where(c)===tab);
+ if(src!=="all")L=L.filter(c=>c.source===src);
+ L.sort(sort==="x"?(a,b)=>(b.x||0)-(a.x||0):(a,b)=>(b.views||0)-(a.views||0));return L;}
+function render(){
+ const all=Object.values(S.cards);
+ $("tabs").innerHTML=TABS.map(([id,n])=>`<button class="tab ${tab===id?"on":""}" onclick="setTab('${id}')">${n}<span class="n">${all.filter(c=>where(c)===id).length}</span></button>`).join("");
+ const srcs=[...new Set(all.map(c=>c.source))];
+ $("bar").innerHTML=[["all","Все"],...srcs.map(s=>[s,s])].map(([v,n])=>`<button class="chip ${src===v?"on":""}" onclick="setSrc('${v}')">${esc(n)}</button>`).join("")+
+  `<span class="sp"></span><button class="chip ${sort==="x"?"on":""}" onclick="setSort('x')">Сильнее залет</button><button class="chip ${sort==="v"?"on":""}" onclick="setSort('v')">Больше просмотров</button>`;
+ $("sub").textContent=`${all.length} роликов · во входящих ${all.filter(c=>where(c)==="in").length}`;
+ const L=list();
+ $("grid").innerHTML=L.length?L.map((c,i)=>`
+ <div class="card" style="animation-delay:${Math.min(i,20)*25}ms" onclick="openP('${c.id}')">
+  <div class="cover" style="background-image:url('${c.thumb}')"><span class="x">×${c.x??"?"}</span><span class="pl">${c.platform==="YouTube Shorts"?"YouTube":"Instagram"} · ${c.lang}</span>
+   <span class="st">${k(c.subs)} подписчиков · ${k(c.views)} просмотров</span></div>
+  <div class="body"><h3>${esc(c.hook)}</h3><div class="tp">${esc(c.topic)} · ${esc(c.author)}</div>${c.note?`<div class="warn">${esc(c.note)}</div>`:""}</div>
+  <div class="acts" onclick="event.stopPropagation()">${tab==="in"?BTN.map(([v,cl,n])=>`<button class="mini ${cl}" onclick="decide('${c.id}','${v}')">${n==="Не подходит"?"✕":n}</button>`).join(""):`<button class="mini back" onclick="decide('${c.id}','')">↩ Во входящие</button>`}</div>
+ </div>`).join(""):`<div class="empty">${tab==="in"?"Все разобрано. Новые ролики робот принесёт в 21:00":"Здесь пока пусто"}</div>`;
+ document.querySelectorAll(".cover").forEach(el=>{const u=el.style.backgroundImage.slice(5,-2);if(u.includes("oar2")){const im=new Image();im.onerror=()=>el.style.backgroundImage=`url('${u.replace("oar2","hqdefault")}')`;im.src=u;}});
+}
+function setTab(t){tab=t;render();scrollTo({top:0})}
+function setSrc(s){src=s;render()}
+function setSort(s){sort=s;render()}
+function openP(id){cur=id;const c=S.cards[id],d=S.decisions[id]||{};
+ $("panel").innerHTML=`<div class="ph"><button class="close" onclick="closeP()">✕</button>
+  <div class="lbl">${esc(c.topic)}</div><h2>${esc(c.hook)}</h2>${c.hook_orig?`<div class="orig">${esc(c.hook_orig)}</div>`:""}
+  <div class="meta">×${c.x??"?"} · ${esc(c.author)} · ${k(c.subs)} подписчиков · ${k(c.views)} просмотров · ${k(c.likes)} лайков · ${esc(c.date)}</div>
+  <div class="big">${BTN.map(([v,cl,n])=>`<button class="bb ${cl} ${d.komu===v?"sel":""}" onclick="decide('${id}','${v}',true)">${n}</button>`).join("")}</div>
+  <input class="why" id="why" placeholder="Почему (необязательно): поможет мне точнее подбирать" value="${esc(d.why)}">
+  ${d.komu?`<button class="chip" style="margin-top:10px" onclick="decide('${id}','',true)">↩ Вернуть во входящие</button>`:""}
+  <a class="open" href="${c.url}" target="_blank" rel="noopener">Открыть ролик ↗</a></div>
+  <div class="pb"><h4>Тезис</h4><p>${esc(c.thesis)}</p><h4>Призыв к действию</h4><p>${esc(c.cta)}</p>
+  ${c.note?`<h4>Пометка</h4><p style="color:#c8641a">${esc(c.note)}</p>`:""}
+  ${c.text?`<h4>Текст ролика</h4><p class="txt">${esc(c.text)}</p>`:""}</div>`;
+ $("panel").classList.add("on");$("shade").classList.add("on");$("panel").scrollTop=0;}
+function closeP(){$("panel").classList.remove("on");$("shade").classList.remove("on");cur=null}
+$("shade").onclick=closeP;document.addEventListener("keydown",e=>e.key==="Escape"&&closeP());
+async function decide(id,komu,fromPanel){
+ const why=fromPanel&&$("why")?$("why").value:"";
+ const prev=S.decisions[id];
+ if(komu)S.decisions[id]={komu,why};else delete S.decisions[id];
+ render();if(fromPanel)closeP();
+ toast(komu?(komu==="Не подходит"?"Убрал. Учту, что такое не нужно":`Ушло в идеи ${({Алине:"Алины",Насте:"Насти",Галине:"Галины"})[komu]}`):"Вернул во входящие");
+ try{const r=await fetch(API+"/api/decide",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id,komu,why})});if(!r.ok)throw 0;}
+ catch(e){if(prev)S.decisions[id]=prev;else delete S.decisions[id];render();toast("Не сохранилось, проверь интернет");}
+}
+let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2200)}
+load();
+</script>
+</body>
+</html>
