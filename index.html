@@ -96,7 +96,7 @@ const $=s=>document.getElementById(s);
 const k=n=>n==null?"?":n>=1e6?(n/1e6).toFixed(1).replace(".0","")+" млн":n>=1e3?Math.round(n/1e3)+" тыс":String(n);
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const where=c=>(S.decisions[c.id]||{}).komu||"in";
-async function load(){try{const r=await fetch(API+"/api/state");S=await r.json();}catch(e){toast("Нет связи с сервером, попробуй обновить");}render();}
+async function load(){try{const r=await fetch(API+"/api/state");S=await r.json();}catch(e){toast("Нет связи с сервером, попробуй обновить");}render();const h=decodeURIComponent(location.hash.slice(1));if(S.cards[h])openP(h);}
 function list(){let L=Object.values(S.cards).filter(c=>where(c)===tab);
  if(src!=="all")L=L.filter(c=>c.source===src);
  L.sort(sort==="x"?(a,b)=>(b.x||0)-(a.x||0):(a,b)=>(b.views||0)-(a.views||0));return L;}
