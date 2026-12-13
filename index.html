@@ -45,7 +45,7 @@ main{max-width:1320px;margin:0 auto;padding:16px 28px 80px;display:grid;grid-tem
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:80px 0;font-size:17px}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:30}
 .shade.on{opacity:1;pointer-events:auto}
-aside{position:fixed;top:0;right:0;height:100%;width:min(760px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+aside{position:fixed;top:0;right:0;height:100%;width:min(1080px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
 aside.on{transform:none}
 .ph{position:sticky;top:0;background:#fff;padding:30px 40px 20px;border-bottom:1px solid var(--line);z-index:2}
 .ph .lbl{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
@@ -61,11 +61,19 @@ aside.on{transform:none}
 .why{width:100%;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font:15px "Golos Text"}
 .open{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
 .pb{padding:26px 40px 60px}
+.pwrap{display:grid;grid-template-columns:380px 1fr;align-items:start}
+.vid{position:sticky;top:0;padding:28px 0 28px 32px}
+.vid .fr{width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;position:relative}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .ig iframe{top:-54px;height:calc(100% + 140px)}
+.vid .alt{display:block;text-align:center;margin-top:10px;color:var(--muted);font-size:13px}
+.info .ph{position:static;border-bottom:1px solid var(--line)}
 .pb h4{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:22px 0 8px}
 .pb p{font-size:17px;line-height:1.6}
 .pb .txt{white-space:pre-wrap;color:#333}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.pwrap{grid-template-columns:1fr}.vid{position:static;padding:16px 16px 0}.vid .fr{max-width:360px;margin:0 auto}}
 @media(max-width:700px){.top{padding:14px 16px 0}.top .sub{display:none}.tabs,.bar{padding-left:16px;padding-right:16px}main{padding:12px 16px 60px;grid-template-columns:1fr 1fr;gap:12px}.body h3{font-size:15px}.acts{flex-wrap:wrap}.mini{flex:1 1 45%}.ph,.pb{padding-left:20px;padding-right:20px}.ph h2{font-size:23px}.big{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -113,18 +121,21 @@ function setTab(t){tab=t;render();scrollTo({top:0})}
 function setSrc(s){src=s;render()}
 function setSort(s){sort=s;render()}
 function openP(id){cur=id;const c=S.cards[id],d=S.decisions[id]||{};
- $("panel").innerHTML=`<div class="ph"><button class="close" onclick="closeP()">✕</button>
+ $("panel").innerHTML=`<button class="close" style="position:fixed;z-index:5" onclick="closeP()">✕</button><div class="pwrap"><div class="vid">${player(c)}<a class="alt" href="${c.url}" target="_blank" rel="noopener">не грузится? открыть в приложении</a></div><div class="info"><div class="ph">
   <div class="lbl">${esc(c.topic)}</div><h2>${esc(c.hook)}</h2>${c.hook_orig?`<div class="orig">${esc(c.hook_orig)}</div>`:""}
   <div class="meta">×${c.x??"?"} · ${esc(c.author)} · ${k(c.subs)} подписчиков · ${k(c.views)} просмотров · ${k(c.likes)} лайков · ${esc(c.date)}</div>
   <div class="big">${BTN.map(([v,cl,n])=>`<button class="bb ${cl} ${d.komu===v?"sel":""}" onclick="decide('${id}','${v}',true)">${n}</button>`).join("")}</div>
   <input class="why" id="why" placeholder="Почему (необязательно): поможет мне точнее подбирать" value="${esc(d.why)}">
   ${d.komu?`<button class="chip" style="margin-top:10px" onclick="decide('${id}','',true)">↩ Вернуть во входящие</button>`:""}
-  <a class="open" href="${c.url}" target="_blank" rel="noopener">Открыть ролик ↗</a></div>
+  </div>
   <div class="pb"><h4>Тезис</h4><p>${esc(c.thesis)}</p><h4>Призыв к действию</h4><p>${esc(c.cta)}</p>
   ${c.note?`<h4>Пометка</h4><p style="color:#c8641a">${esc(c.note)}</p>`:""}
-  ${c.text?`<h4>Текст ролика</h4><p class="txt">${esc(c.text)}</p>`:""}</div>`;
+  ${c.text?`<h4>Текст ролика</h4><p class="txt">${esc(c.text)}</p>`:""}</div></div></div>`;
  $("panel").classList.add("on");$("shade").classList.add("on");$("panel").scrollTop=0;}
-function closeP(){$("panel").classList.remove("on");$("shade").classList.remove("on");cur=null}
+function player(c){
+ if(c.id.startsWith("yt:"))return `<div class="fr"><iframe src="https://www.youtube.com/embed/${c.id.slice(3)}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+ return `<div class="fr ig"><iframe src="https://www.instagram.com/p/${c.id.slice(3)}/embed/" allow="autoplay; encrypted-media; fullscreen" scrolling="no"></iframe></div>`;}
+function closeP(){$("panel").innerHTML="";$("panel").classList.remove("on");$("shade").classList.remove("on");cur=null}
 $("shade").onclick=closeP;document.addEventListener("keydown",e=>e.key==="Escape"&&closeP());
 async function decide(id,komu,fromPanel){
  const why=fromPanel&&$("why")?$("why").value:"";
